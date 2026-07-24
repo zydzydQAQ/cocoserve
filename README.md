@@ -1,4 +1,4 @@
-# Artifact Evaluation for CocoServe [FAST'26]
+# Artifact Evaluation for CocoServe
 
 This repository contains the source code, scripts, configurations, and
 reference results required to reproduce and evaluate the CocoServe artifact.
