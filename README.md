@@ -1,4 +1,4 @@
-# Artifact Evaluation for CocoServe
+# Artifact Evaluation for Coco-Serve [CASES'26 #361]
 
 This repository contains the source code, scripts, configurations, and
 reference results required to reproduce and evaluate the CocoServe artifact.
