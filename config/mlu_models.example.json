@@ -1,0 +1,9 @@
+{
+  "resnet18_v1": {
+    "graph": "/models/resnet18_v1.pb",
+    "input_tensor": "input:0",
+    "output_tensor": "output:0",
+    "input_shape": [null, 224, 224, 3],
+    "dtype": "float32"
+  }
+}

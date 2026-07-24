@@ -1,0 +1,3 @@
+device_type,P_active_W,P_idle_W
+mlu100,34.5,29
+mlu270,38.5,20

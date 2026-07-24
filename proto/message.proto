@@ -1,0 +1,61 @@
+// protoc --cpp_out=. message.proto
+syntax = "proto3";
+
+package coco;
+
+// ---- Message type discriminator ----
+
+enum MessageType {
+  UNKNOWN         = 0;
+  CLIENT_REGISTER = 1;  // client -> server (on connect)
+  WORKER_REGISTER = 2;  // worker -> server (on connect)
+  TASK_REQUEST    = 3;  // client -> server (one Task)
+  TASK_RESPONSE   = 4;  // server -> client (one TaskResult)
+  WORKER_TASK     = 5;  // server -> worker (batch Request)
+  WORKER_RESULT   = 6;  // worker -> server (batch Response)
+}
+
+// Envelope wraps every TCP frame so the receiver knows how to parse payload.
+message Envelope {
+  MessageType type    = 1;
+  bytes       payload = 2;
+}
+
+// ---- Registration ----
+
+message WorkerRegister {
+  string device_type  = 1;  // "mlu100" or "mlu270"
+  uint32 device_index = 2;  // 0-based index on the machine
+  string worker_name  = 3;  // optional stable host identity; remote IP if empty
+}
+
+// ---- Core domain messages ----
+
+message Task {
+  uint64 task_id        = 1;
+  string image_path     = 2;
+  string target_model   = 3;
+  uint32 latency_slo_ms = 4;
+  int64  arrival_time_ms= 5;
+}
+
+message Request {
+  repeated Task tasks = 1;
+}
+
+message TaskResult {
+  uint64 task_id        = 1;
+  string image_path     = 2;
+  string target_model   = 3;
+  int64  arrival_time_ms= 4;
+  int64  end_time_ms    = 5;
+  uint32 latency_slo_ms = 6;
+  bool   success        = 7;
+  string worker_id      = 8;
+  int64  worker_busy_ms = 9;  // worker 累计推理忙碌时长(ms)，用于计算利用率
+}
+
+message Response {
+  repeated TaskResult results = 1;
+  string              message = 2;
+}

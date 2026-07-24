@@ -1,0 +1,6 @@
+task_num,DistILP_goodput_pct,HerdILP_goodput_pct,DistUrgencyILP_goodput_pct
+60015,94.66,100.00,95.39
+120027,81.44,90.61,76.19
+240031,59.44,63.68,55.91
+480045,32.15,51.85,25.08
+960062,13.78,17.64,12.28

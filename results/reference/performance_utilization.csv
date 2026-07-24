@@ -1,0 +1,6 @@
+task_num,Clockwork_utilization_pct,Proteus_utilization_pct,Shepherd_utilization_pct,CocoServe_utilization_pct,CocoServeHerdILP_utilization_pct
+60015,71.2,97.1,97.5,95.0,96.9
+120027,69.6,74.4,73.9,72.3,73.5
+240031,69.3,74.5,74.0,72.5,72.5
+480045,46.4,55.4,39.7,51.8,67.7
+960062,11.2,38.6,26.9,63.3,63.8

@@ -1,0 +1,6 @@
+percentile_pct,Clockwork_latency_ms,Proteus_latency_ms,Shepherd_latency_ms,CocoServe_latency_ms,CocoServeHerdILP_latency_ms
+25,209.800,183.133,49.067,31.867,41.733
+50,222.400,197.133,74.200,55.667,64.533
+75,232.133,209.867,105.000,99.267,104.267
+95,249.600,228.267,162.266,167.867,174.200
+99,250.000,235.533,195.600,226.400,213.467
