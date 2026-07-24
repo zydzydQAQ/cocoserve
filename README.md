@@ -6,33 +6,18 @@ reference results required to reproduce and evaluate the CocoServe artifact.
 CocoServe is a two-stage scheduler for heterogeneous inference clusters. The
 artifact provides:
 
-- a fast simulator that needs no accelerator;
-- a two-node deployment for 3 × MLU100 and 2 × MLU270;
-- Clockwork, Proteus, and Shepherd baselines; and
-- scripts for the paper's main evaluation, ablations, and plots.
+- Reproduce cocoserve
+- Execute automated evaluations and benchmarks
+- scripts for the paper's plots
 
 ---
-
-## Overview
-
-Reviewers can use this artifact to:
-
-- build and test CocoServe from source;
-- run a one-minute functional check;
-- simulate the target `3 × MLU100 + 2 × MLU270` cluster;
-- connect real MLU TensorFlow runners on two machines; and
-- reproduce the Poisson, MMPP, SLO, ablation, and scalability results.
-
-The default worker is a simulator: it sleeps for the latency recorded in
-`config/profiler.csv`. Real MLU execution must use the explicit `external`
-backend described below.
 
 ## Project Structure
 
 ```text
 .
 ├── config/                 # Profiles, cluster configuration, model manifest
-├── docs/                   # AE notes and two-node MLU instructions
+├── docs/                   # AE notes 
 ├── examples/               # Server, worker, and client entry points
 ├── include/cocoserve/      # Public C++ headers
 ├── inputs/                 # Poisson and MMPP workloads
@@ -52,11 +37,11 @@ Generated files are written to `build/`, `outputs/`, and `results/quick/`.
 
 ### System Requirements
 
-- x86-64 Linux
+- Linux
 - 4 or more CPU cores
 - 4 GB or more memory
 - 2 GB free disk space
-- MLU hardware is **not** required for the simulator
+- MLU hardware (**not** required for the simulator)
 
 ### Required System Packages
 
@@ -82,7 +67,6 @@ These packages provide:
 - `python3`: the `artifact.py` entry point; and
 - `gawk`, `procps`, and `psmisc`: experiment parsing and process cleanup.
 
-No Python package is required to build, test, or run experiments.
 
 Plotting is optional. Install plotting packages only when regenerating figures:
 
@@ -103,8 +87,6 @@ protoc --version
 test -f /usr/include/asio.hpp
 ```
 
-Each command must succeed. The build also checks that Protobuf and zlib can be
-linked.
 
 ## Getting Started
 
@@ -182,7 +164,6 @@ Workers:   3 × MLU100 + 2 × MLU270
 Scheduler: CocoServe
 Requests:  200
 SLO:       250 ms
-Backend:   profiler-driven simulator
 ```
 
 The summary is written to:
@@ -387,18 +368,3 @@ python3 artifact.py plot-reference
 
 The figure is written to `results/reference/figures/`.
 
-## Notes for Artifact Evaluation
-
-See [`docs/ae-notes.md`](docs/ae-notes.md) for:
-
-- the claim-to-command matrix;
-- expected quantitative results and qualitative trends;
-- one-run overrides for long experiments;
-- output file schemas; and
-- known sources of experimental variance.
-
-## License
-
-CocoServe is released under the [MIT License](LICENSE). Dependency licenses
-and architecture notes are documented in
-[`THIRD_PARTY.md`](THIRD_PARTY.md).
